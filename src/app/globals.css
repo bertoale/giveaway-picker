@@ -1,26 +1,198 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Palette */
+  --navy: #0c356a;
+  --navy-deep: #08254b;
+  --navy-muted: #455d7e;
+  --blue: #0174be;
+  --blue-hover: #015e9a;
+  --blue-soft: #e8f4fc;
+  --gold: #ffc436;
+  --gold-hover: #f2b522;
+  --cream: #fff0ce;
+  --cream-soft: #fff8e7;
+  --surface-canvas: #fffbf2;
+  --surface-paper: #ffffff;
+
+  /* Borders & Semantic Status */
+  --border-warm: #e5dac1;
+  --border-cool: #d6e0ec;
+  --status-pass: #157347;
+  --status-fail: #be2323;
+  --status-warn: #9a5b00;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--navy);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--navy);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  accent-color: var(--blue);
+}
+
+/* Tabular numbers for ledger metrics and counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brand-consistent form fallback for older browsers without accent-color */
+@supports not (accent-color: #0174be) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    outline-color: var(--blue);
+  }
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgb(12 53 106 / 0.52);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive Data Table with container queries & sticky headers */
+.participant-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(640px, 72dvh);
+  container-type: inline-size;
+  border: 1px solid var(--border-cool);
+  border-radius: 0.875rem;
+  background-color: var(--surface-paper);
+  box-shadow: 0 2px 10px rgb(12 53 106 / 0.05);
+}
+
+.participant-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.participant-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--cream);
+}
+
+.participant-table thead th {
+  border-bottom: 1px solid var(--border-warm);
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.participant-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--surface-paper);
+  font-weight: 600;
+  vertical-align: top;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.participant-table tbody td {
+  vertical-align: top;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.participant-table tbody tr:last-child th,
+.participant-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.participant-table tbody tr:hover th,
+.participant-table tbody tr:hover td {
+  background-color: var(--cream-soft);
+}
+
+/* Stacked card layout when table container is narrow */
+@container (width < 700px) {
+  .participant-table,
+  .participant-table thead,
+  .participant-table tbody,
+  .participant-table tr,
+  .participant-table th,
+  .participant-table td {
+    display: block;
+  }
+
+  .participant-table thead {
+    display: none;
+  }
+
+  .participant-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-cool);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--surface-paper);
+  }
+
+  .participant-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .participant-table tbody td {
+    border-bottom: 1px solid #edf1f6;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .participant-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .participant-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy-muted);
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .participant-table-wrapper,
+  .participant-table thead th,
+  .participant-table tbody th,
+  .participant-table tbody td {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
